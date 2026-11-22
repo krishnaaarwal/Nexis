@@ -358,7 +358,7 @@ Minikube + kubectl
 
 ```bash
 # 1. Clone
-git clone https://github.com/krishnaaarwal/nexis.git && cd nexis
+git clone https://github.com/krishnaaarwal/Nexis.git && cd Nexis
 
 # 2. Start infrastructure
 docker-compose up -d
