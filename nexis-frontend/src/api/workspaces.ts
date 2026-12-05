@@ -6,17 +6,15 @@ export async function listWorkspaces(): Promise<Workspace[]> {
   return data;
 }
 
-// Inside src/api/workspaces.ts
-
 export async function createWorkspace(payload: { name: string; description?: string; visibility: string }) {
-  const response = await apiClient.post('/api/workspaces', payload);
+  const response = await apiClient.post('/workspaces', payload);
 
-  return response.data; 
+  return response.data;
 }
 
 export async function updateWorkspace(
-  id: string,
-  payload: CreateWorkspaceRequest
+    id: string,
+    payload: CreateWorkspaceRequest
 ): Promise<Workspace> {
   const { data } = await apiClient.put<Workspace>(`/workspaces/${id}`, payload);
   return data;
@@ -29,9 +27,9 @@ export async function getWorkspaceMembers(id: string): Promise<WorkspaceMember[]
 
 export async function addWorkspaceMember(workspaceId: string, memberId: string): Promise<Workspace> {
   const { data } = await apiClient.post<Workspace>(
-    `/workspaces/${workspaceId}/members`,
-    null,
-    { params: { memberId } }
+      `/workspaces/${workspaceId}/members`,
+      null,
+      { params: { memberId } }
   );
   return data;
 }
@@ -42,9 +40,9 @@ export async function removeWorkspaceMember(workspaceId: string, memberId: strin
 
 export async function transferOwnership(workspaceId: string, newOwnerId: string): Promise<Workspace> {
   const { data } = await apiClient.put<Workspace>(
-    `/workspaces/${workspaceId}/transfer-ownership`,
-    null,
-    { params: { newOwnerId } }
+      `/workspaces/${workspaceId}/transfer-ownership`,
+      null,
+      { params: { newOwnerId } }
   );
   return data;
 }

@@ -101,9 +101,9 @@ apiClient.interceptors.response.use(
     }
 
    try {
-      const { data } = await axios.post<LoginResponse>('/api/auth/refresh', {
-        token: refreshToken,
-      });
+       const { data } = await axios.post<LoginResponse>(`${API_BASE_URL}/auth/refresh`, {
+           token: refreshToken,
+       });
       const currentUser = useAuthStore.getState().user;
       if (currentUser && currentUser.id !== data.id) {
         // eslint-disable-next-line no-console
@@ -136,7 +136,7 @@ apiClient.interceptors.response.use(
 export function getErrorMessage(error: unknown, fallback: string): string {
   if (axios.isAxiosError(error) && error.response?.data) {
     const data = error.response.data;
-    
+
     // 1. Spring Boot Standard Error Attributes
     if (typeof data.message === 'string' && data.message.trim() !== '') {
       return data.message;
@@ -154,11 +154,11 @@ export function getErrorMessage(error: unknown, fallback: string): string {
       return data.errors[0].defaultMessage;
     }
   }
-  
+
   if (error instanceof Error && error.message) {
     return error.message;
   }
-  
+
   return fallback;
 }
 export function getErrorStatus(error: unknown): number | undefined {

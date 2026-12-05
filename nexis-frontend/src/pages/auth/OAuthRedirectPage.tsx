@@ -29,9 +29,10 @@ export function OAuthRedirectPage() {
       try {
         refreshTokenStorage.set(refreshToken);
         useAuthStore.getState().setAccessToken(token);
-        const me = await apiClient.get('/api/auth/me');
+
+        const me = await apiClient.get('/auth/me');
+
         useAuthStore.getState().setUser(me.data);
-        // replace: true strips the tokens out of the URL bar immediately.
         navigate('/dashboard', { replace: true });
       } catch {
         toast.error('Could not complete sign-in');

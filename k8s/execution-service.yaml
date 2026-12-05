@@ -31,6 +31,9 @@ spec:
           mountPath: /var/run/docker.sock
           
         env:
+        - name: SERVER_PORT
+          value: "8083"
+
         # --- DISABLE EUREKA ---
         - name: EUREKA_CLIENT_ENABLED
           value: "false"

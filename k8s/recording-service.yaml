@@ -20,6 +20,9 @@ spec:
         ports:
         - containerPort: 8085
         env:
+        - name: SERVER_PORT
+          value: "8085"
+
         # --- DISABLE EUREKA ---
         - name: EUREKA_CLIENT_ENABLED
           value: "false"

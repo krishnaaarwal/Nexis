@@ -19,7 +19,11 @@ spec:
         imagePullPolicy: Always
         ports:
         - containerPort: 8084
+
         env:
+        - name: SERVER_PORT
+          value: "8084"
+
         # --- DISABLE EUREKA ---
         - name: EUREKA_CLIENT_ENABLED
           value: "false"

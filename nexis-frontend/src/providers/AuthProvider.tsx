@@ -24,14 +24,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
 
       try {
-        const { data } = await axios.post<LoginResponse>(`${API_BASE_URL}/api/auth/refresh`, {
+        const { data } = await axios.post<LoginResponse>(`${API_BASE_URL}/auth/refresh`, {
           token: refreshToken,
         });
 
         refreshTokenStorage.set(data.refreshToken);
         useAuthStore.getState().setAccessToken(data.accessToken);
 
-        const me = await apiClient.get('/api/auth/me');
+        const me = await apiClient.get('/auth/me');
         useAuthStore.getState().setUser(me.data);
       } catch {
         refreshTokenStorage.clear();
@@ -46,12 +46,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   if (isBootstrapping) {
     return (
-      <div className="boot-screen">
-        <div className="boot-ascii">NEXIS</div>
-        <p className="boot-text">
-          resuming session<span className="cursor-blink">_</span>
-        </p>
-      </div>
+        <div className="boot-screen">
+          <div className="boot-ascii">NEXIS</div>
+          <p className="boot-text">
+            resuming session<span className="cursor-blink">_</span>
+          </p>
+        </div>
     );
   }
 
