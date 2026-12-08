@@ -70,10 +70,19 @@ public class GatewayConfig {
                                 "/api/auth/signup",
                                 "/api/auth/refresh",
                                 "/api/auth/forgot-password",
-                                "/api/auth/reset-password",
-                                "/api/oauth2/**",
+                                "/api/auth/reset-password")
+                        .filters(f -> f
+                                .requestRateLimiter(c -> c.setRateLimiter(customRedisRateLimiter()).setKeyResolver(ipKeyResolver()))
+                                .circuitBreaker(c -> c.setName("auth-public").setFallbackUri("forward:/fallback/auth"))
+                        )
+                        .uri("http://auth-service:8081")
+                )
+                .route("auth-oauth-route", r -> r
+                        .path("/api/oauth2/**",
                                 "/api/login/oauth2/code/**")
                         .filters(f -> f
+                                .preserveHostHeader()
+                                .stripPrefix(1)
                                 .requestRateLimiter(c -> c.setRateLimiter(customRedisRateLimiter()).setKeyResolver(ipKeyResolver()))
                                 .circuitBreaker(c -> c.setName("auth-public").setFallbackUri("forward:/fallback/auth"))
                         )
